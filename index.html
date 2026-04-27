@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Obada Activity</title>
+    <script src="https://unpkg.com/@discord/embedded-app-sdk"></script>
+    <style>
+        body { 
+            background: #050505; color: #00d2ff; 
+            font-family: sans-serif; display: flex; 
+            flex-direction: column; align-items: center; 
+            justify-content: center; height: 100vh; margin: 0;
+        }
+        .glow-box {
+            border: 2px solid #00d2ff; padding: 20px;
+            box-shadow: 0 0 15px #00d2ff; border-radius: 15px;
+            text-align: center; background: rgba(0, 210, 255, 0.1);
+        }
+        button {
+            background: #00d2ff; color: #000; border: none;
+            padding: 10px 20px; border-radius: 5px; cursor: pointer;
+            font-weight: bold; margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-box">
+        <h1>OBADA GAMES ACTIVITY</h1>
+        <p id="status">جاري التحقق من الهوية...</p>
+        <button onclick="changeColor()">تغيير طاقة النيون</button>
+    </div>
+
+    <script>
+        // ضع الـ Application ID الخاص بك هنا
+        const client_id = "1463210562090565642"; 
+        const discordSdk = new discord.DiscordSDK(client_id);
+
+        async function init() {
+            try {
+                await discordSdk.ready();
+                document.getElementById('status').innerText = "تم الاتصال بديسكورد بنجاح! ✅";
+            } catch (e) {
+                document.getElementById('status').innerText = "خطأ: تأكد من تشغيل النشاط داخل ديسكورد.";
+            }
+        }
+
+        function changeColor() {
+            const colors = ['#00d2ff', '#ff00ff', '#00ff00'];
+            document.body.style.color = colors[Math.floor(Math.random()*colors.length)];
+        }
+
+        init();
+    </script>
+</body>
+</html>
+
